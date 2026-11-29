@@ -59,11 +59,11 @@
     <div class="themes">
       <div class="theme">
         <h3>Generative &amp; sequential recommendation</h3>
-        <p>LLM-generated synthetic interactions and LLM-guided negative selection for cold-start and long-tail items (CIKM&nbsp;2026, EACL&nbsp;2027, NAACL&nbsp;2027).</p>
+        <p>LLM-generated synthetic interactions and LLM-guided negative selection for cold-start and long-tail items (GRAIL @ CIKM&nbsp;2026; under review at EACL and NAACL&nbsp;2027).</p>
       </div>
       <div class="theme">
         <h3>LLM post-training at scale</h3>
-        <p>SFT, DPO, and distillation to train small models from larger teachers, cheap enough to deploy (NAACL&nbsp;2027).</p>
+        <p>SFT, DPO, and distillation to train small models from larger teachers, cheap enough to deploy (under review at NAACL&nbsp;2027).</p>
       </div>
       <div class="theme">
         <h3>Efficient inference</h3>
@@ -80,8 +80,8 @@
       <li><span class="date">2026</span><span>Submitted &ldquo;From Head to Tail: LLM-Augmented Sequential Recommendation and Trade-off Optimization&rdquo; to <strong>EACL 2027</strong>. <a href="papers/hande2027-head-to-tail.pdf" target="_blank" rel="noopener">[pdf]</a> <span class="badge">Under review</span></span></li>
       <li><span class="date">2026</span><span>&ldquo;Evaluating ASR Quality at Scale on TV Entertainment Platforms&rdquo; accepted to <strong>GEM @ ACL 2026</strong>. <a href="https://aclanthology.org/2026.gem-main.35.pdf" target="_blank" rel="noopener">[paper]</a></span></li>
       <li><span class="date">2025</span><span>2 patents filed at Comcast, on content filtering and on content discoverability for TV systems.</span></li>
-      <li class="news-more"><span class="date">Sep 2025</span><span>Presented &ldquo;Simulating Discoverability for Upcoming Content on Entertainment Platforms&rdquo; at <strong>RecSys 2025</strong> in Prague. <a href="https://dl.acm.org/doi/10.1145/3705328.3748137" target="_blank" rel="noopener">[paper]</a></span></li>
-      <li class="news-more"><span class="date">2025</span><span>&ldquo;Content Moderation in TV Search: Balancing Compliance, Relevance, and User Experience&rdquo; accepted to <strong>SIGIR 2025</strong>. <a href="https://dl.acm.org/doi/10.1145/3726302.3731962" target="_blank" rel="noopener">[paper]</a></span></li>
+      <li class="news-more"><span class="date">Sep 2025</span><span>Presented &ldquo;Simulating Discoverability for Upcoming Content in TV Entertainment Platforms&rdquo; at <strong>RecSys 2025</strong> in Prague. <a href="https://dl.acm.org/doi/10.1145/3705328.3748137" target="_blank" rel="noopener">[paper]</a></span></li>
+      <li class="news-more"><span class="date">2025</span><span>&ldquo;Content Moderation in TV Search: Balancing Policy Compliance, Relevance, and User Experience&rdquo; accepted to <strong>SIGIR 2025</strong>. <a href="https://dl.acm.org/doi/10.1145/3726302.3731962" target="_blank" rel="noopener">[paper]</a></span></li>
     </ul>
     <button class="toggle" id="news-toggle" type="button" aria-expanded="false">Show older news</button>
   </section>
@@ -123,12 +123,14 @@
         <span class="pub-links"><a href="https://aclanthology.org/2026.gem-main.35.pdf" target="_blank" rel="noopener">PDF</a></span></div>
     </div>
     <div class="pub">
-      <div class="pub-title">Simulating Discoverability for Upcoming Content on Entertainment Platforms</div>
+      <div class="pub-title">Simulating Discoverability for Upcoming Content in TV Entertainment Platforms</div>
+      <div class="pub-authors"><span class="me">Adeep Hande</span>, Kishorekumar Sundararajan, Yidnekachew Endale, Sardar Hamidian</div>
       <div class="pub-meta"><span class="venue">RecSys 2025, Prague</span>
         <span class="pub-links"><a href="https://dl.acm.org/doi/10.1145/3705328.3748137" target="_blank" rel="noopener">Paper</a></span></div>
     </div>
     <div class="pub">
-      <div class="pub-title">Content Moderation in TV Search: Balancing Compliance, Relevance, and User Experience</div>
+      <div class="pub-title">Content Moderation in TV Search: Balancing Policy Compliance, Relevance, and User Experience</div>
+      <div class="pub-authors"><span class="me">Adeep Hande</span>, Kishorekumar Sundararajan, Sardar Hamidian, Ferhan Ture</div>
       <div class="pub-meta"><span class="venue">SIGIR 2025</span>
         <span class="pub-links"><a href="https://dl.acm.org/doi/10.1145/3726302.3731962" target="_blank" rel="noopener">Paper</a></span></div>
     </div>
@@ -170,8 +172,8 @@
       </div>
       <div class="entry-sub">Recommendation and Arbitration team &middot; Washington, D.C.</div>
       <ul class="bullets">
-        <li><strong>LLM post-training for user profile generation:</strong> built a teacher-student post-training pipeline for a 3B-parameter student model, using SFT with auxiliary reasoning objectives, DPO for alignment, and off- and on-policy evaluation. The fine-tuned models then act as teachers for downstream recommendation tasks.</li>
-        <li><strong>LLM data augmentation for cold-start recommendation:</strong> designed an LLM-based pipeline injecting synthetic user histories for cold-start items, achieving an 80% relative NDCG improvement while maintaining overall quality (CIKM 2026, EACL 2027).</li>
+        <li><strong>LLM post-training for user profile generation:</strong> built a knowledge distillation and post-training pipeline for a 3B-parameter model, using SFT with auxiliary reasoning objectives, DPO for alignment, and off- and on-policy evaluation. The fine-tuned models then act as teachers for downstream recommendation tasks.</li>
+        <li><strong>LLM data augmentation for cold-start recommendation:</strong> designed an LLM-based pipeline injecting synthetic user histories for cold-start items, achieving an 80% relative NDCG improvement while maintaining overall quality (GRAIL @ CIKM 2026; under review at EACL 2027).</li>
         <li><strong>Efficient inference at scale:</strong> built a self-hosted vLLM serving setup on 4&times;A100 GPUs that reaches about 326k tokens/sec for user profile inference across 5 to 10 million users, roughly 650&times; cheaper than managed APIs at that scale.</li>
         <li><strong>Xfinity Campaign Manager forecasting:</strong> built campaign-level time-series forecasting models and ETL pipelines (Spark, Databricks, SQL) across EU and NA markets, with automated dashboarding for weekly media-buy pacing and budget allocation.</li>
         <li><strong>Content discoverability simulator:</strong> architected a large-scale simulation using LLM-generated synthetic queries and historical clustering to evaluate upcoming content in the Xfinity TV ecosystem (RecSys 2025).</li>
