@@ -27,6 +27,8 @@
   ul { margin:2px 0 4px; padding-left:22px; }
   ul li { margin-bottom:2px; }
   ul li::marker { color:var(--green); }
+  ul.ws { color:var(--gray); font-size:9pt; }
+  ul.ws li { margin-bottom:0; }
   table.edu { border-collapse:collapse; margin-left:30px; }
   table.edu td { padding:2px 28px 4px 0; vertical-align:top; }
   ol.pubs { margin:2px 0 4px; padding-left:30px; }
@@ -53,23 +55,22 @@
 </div>
 
 <h2>Research Interests</h2>
-<p>My research centers on making large language models efficient and reliable enough to personalize at production scale. This spans three threads: (1) <strong>LLM post-training</strong>, including supervised fine-tuning, DPO, and knowledge distillation to build compact, deployable models from larger teachers; (2) <strong>generative and sequential recommendation</strong>, using LLM-generated synthetic data to address cold-start and long-tail recommendation; and (3) <strong>efficient LLM inference</strong>, building serving infrastructure that makes LLM-scale personalization affordable in production. I am interested in continuing this line of work during a PhD, with a particular focus on efficient post-training and inference methods.</p>
+<p>My research centers on making large-scale personalization both efficient and reliable. At Comcast, this has meant building the systems that generate and serve LLM-based user profiles and recommendations across 5–10M users, and increasingly asking a harder question: when LLMs generate content or decisions at that scale, how do we keep that output diverse and trustworthy rather than collapsing toward whatever is already popular? I'm currently exploring how popularity bias in user histories propagates into generated profiles and long-form text, and how decision models can help select for diversity during training rather than only after the fact. I want to pursue trustworthy, diverse generation and decision-making for personalization at scale as a PhD, grounded in application-oriented research.</p>
 
 <h2>Education</h2>
 <table class="edu">
-  <tr><td>Indiana University Bloomington</td><td>M.S. in Data Science (GPA 3.8)</td><td>May 2024</td></tr>
-  <tr><td>Indian Institute of Information Technology,<br/>Tiruchirappalli</td><td>B.S. in Computer Science (GPA 3.3)</td><td>Apr 2022</td></tr>
+  <tr><td>Indiana University</td><td>M.S. in Data Science (GPA 3.8)</td><td>May 2024</td></tr>
+  <tr><td>Indian Institute of Information Technology</td><td>B.S. in Computer Science (GPA 3.3)</td><td>Apr 2022</td></tr>
 </table>
 
 <h2>Research &amp; Industry Experience</h2>
 <h3>ML Research Engineer, Comcast Applied AI Research — Washington, D.C.</h3>
 <div class="sub">Recommendation and Arbitration team · May 2024 – Present</div>
 <ul>
-  <li><strong>LLM-driven audience segment discovery at scale.</strong> Built and deployed a teacher-student LLM post-training pipeline (reasoning-aware SFT, DPO, and off-/on-policy evaluation) to generate and operationalize latent sports-audience segments across millions of users; achieved production-scale serving at 0.6% of enterprise-model cost through model distillation (NAACL 2027).</li>
-  <li><strong>LLM data augmentation for cold-start recommendation.</strong> Designed an LLM-based data-augmentation pipeline that injects synthetic user histories for cold-start items, achieving an 80% relative NDCG improvement for cold-start items while maintaining overall recommendation quality (CIKM 2026, EACL 2027).</li>
+  <li><strong>LLM-driven audience segment discovery at scale.</strong> Built and deployed a teacher-student LLM post-training pipeline (reasoning-aware SFT, DPO, and off-/on-policy evaluation) to generate and operationalize latent sports-audience segments across millions of users; achieved production-scale serving at 0.6% of enterprise-model cost through model distillation (under review at NAACL 2027).</li>
+  <li><strong>LLM data augmentation for cold-start recommendation.</strong> Designed an LLM-based data-augmentation pipeline that injects synthetic user histories for cold-start items, achieving an 80% relative NDCG improvement for cold-start items while maintaining overall recommendation quality (GRAIL @ CIKM 2026; under review at EACL 2027).</li>
   <li><strong>Efficient inference at scale.</strong> Built a self-hosted vLLM serving setup (4×A100) reaching ~326k tokens/sec for LLM-generated user-profile inference across 5–10M users, roughly 650× cheaper than managed-API inference at that scale.</li>
   <li><strong>Content discoverability simulation.</strong> Architected a large-scale simulation using LLM-generated synthetic queries and historical clustering to evaluate the discoverability of upcoming content in the Xfinity TV ecosystem (RecSys 2025).</li>
-  <li><strong>Forecasting infrastructure.</strong> Developed campaign-level time-series forecasting models and ETL pipelines (Spark, Databricks, SQL) for Xfinity Campaign Manager across EU and NA markets, with automated dashboarding for weekly media-buy pacing and budget allocation.</li>
 </ul>
 
 <h3>Machine Learning Graduate Research Intern, Comcast — Washington, D.C.</h3>
@@ -105,10 +106,6 @@
   <li>“Multi-task Learning in Under-resourced Dravidian Languages” — <span class="me">Adeep Hande</span>, Siddhanth U. Hegde, Bharathi Raja Chakravarthi — <span class="venue">Journal of Data, Information and Management (Springer)</span></li>
   <li>“How Can We Detect Homophobia and Transphobia? Experiments in a Multilingual Code-Mixed Setting for Social Media Governance” — Bharathi Raja Chakravarthi, <span class="me">Adeep Hande</span>, Rahul Ponnusamy, Prasanna Kumar Kumaresan, Ruba Priyadharshini — <span class="venue">International Journal of Information Management Data Insights (Elsevier)</span></li>
   <li>“The Best of Both Worlds: Dual Channel Language Modeling for Hope Speech Detection in Low-resourced Kannada” — <span class="me">Adeep Hande</span>, Siddhanth U. Hegde, Sivanesan Sangeetha, Ruba Priyadharshini, Bharathi Raja Chakravarthi — <span class="venue">LT-EDI Workshop @ ACL 2022</span></li>
-  <li>“DE-ABUSE@TamilNLP-ACL 2022: Transliteration as Data Augmentation for Abuse Detection in Tamil” — Vasanth Palanikumar, Sean Benhur, <span class="me">Adeep Hande</span>, Bharathi Raja Chakravarthi — <span class="venue">DravidianLangTech Workshop @ ACL 2022</span></li>
-  <li>“Findings of the Shared Task on Multi-task Learning in Dravidian Languages” — Bharathi Raja Chakravarthi, Ruba Priyadharshini, C. N. Subalalitha, Sangeetha Sivanesan, Malliga Subramanian, Kogilavani Shanmugavadivel, Parameswari Krishnamurthy, <span class="me">Adeep Hande</span>, Siddhanth U. Hegde, Roshan Nayak, et al. — <span class="venue">DravidianLangTech Workshop @ ACL 2022</span></li>
-  <li>“Findings of the Second Shared Task on Troll Meme Classification in Tamil” — Shardul Suryawanshi, Bharathi Raja Chakravarthi, Mihael Arcan, Susan Levy, Paul Buitelaar, Prasanna Kumar Kumaresan, Rahul Ponnusamy, <span class="me">Adeep Hande</span> — <span class="venue">DravidianLangTech Workshop @ ACL 2022</span></li>
-  <li>“Findings of the Shared Task on Emotion Analysis in Tamil” — Anbukkarasi Sampath, et al. (incl. <span class="me">Adeep Hande</span>) — <span class="venue">DravidianLangTech Workshop @ ACL 2022</span></li>
 </ol>
 
 <div class="yr">2021</div>
@@ -116,19 +113,27 @@
   <li>“Domain Identification of Scientific Articles Using Transfer Learning and Ensembles” — <span class="me">Adeep Hande</span>, Karthik Puranik, Ruba Priyadharshini, Bharathi Raja Chakravarthi — <span class="venue">PAKDD 2021 (Springer)</span></li>
   <li>“Evaluating Pretrained Transformer-based Models for COVID-19 Fake News Detection” — <span class="me">Adeep Hande</span>, Karthik Puranik, Ruba Priyadharshini, Sajeetha Thavareesan, Bharathi Raja Chakravarthi — <span class="venue">ICCMC 2021 (IEEE)</span></li>
   <li>“Offensive Language Identification in Low-resourced Code-mixed Dravidian Languages Using Pseudo-labeling” — <span class="me">Adeep Hande</span>, Karthik Puranik, Konthala Yasaswini, Ruba Priyadharshini, Sajeetha Thavareesan, Anbukkarasi Sampath, Kogilavani Shanmugavadivel, Durairaj Thenmozhi, Bharathi Raja Chakravarthi — <span class="venue">arXiv preprint</span></li>
-  <li>“IIITT@LT-EDI-EACL2021 – Hope Speech Detection: There Is Always Hope in Transformers” — Karthik Puranik, <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Sajeetha Thavareesan, Bharathi Raja Chakravarthi — <span class="venue">LT-EDI Workshop @ EACL 2021</span></li>
-  <li>“UVCE-IIITT@DravidianLangTech-EACL2021: Tamil Troll Meme Classification: You Need to Pay More Attention” — Siddhanth U. Hegde, <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Sajeetha Thavareesan, Bharathi Raja Chakravarthi — <span class="venue">DravidianLangTech Workshop @ EACL 2021</span></li>
-  <li>“IIITT@DravidianLangTech-EACL2021: Transfer Learning for Offensive Language Detection in Dravidian Languages” — Konthala Yasaswini, Karthik Puranik, <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Sajeetha Thavareesan, Bharathi Raja Chakravarthi — <span class="venue">DravidianLangTech Workshop @ EACL 2021</span></li>
-  <li>“IIITT at CASE 2021 Task 1: Leveraging Pretrained Language Models for Multilingual Protest Detection” — Pawan Kalyan, Duddukunta Reddy, <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Ratnasingam Sakuntharaj, Bharathi Raja Chakravarthi — <span class="venue">CASE Workshop @ ACL-IJCNLP 2021</span></li>
-  <li>“Attentive Fine-tuning of Transformers for Translation of Low-resourced Languages @LoResMT 2021” — Karthik Puranik, <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Thenmozhi Durairaj, Anbukkarasi Sampath, Kingston Pal Thamburaj, Bharathi Raja Chakravarthi — <span class="venue">LoResMT Workshop @ MT Summit 2021</span></li>
-  <li>“Hypers at ComMA@ICON: Modelling Aggressive, Gender Bias and Communal Bias Identification” — Sean Benhur, Roshan Nayak, Kanchana Sivanraju, <span class="me">Adeep Hande</span>, Subalalitha Chinnaudayar Navaneethakrishnan, Ruba Priyadharshini, Bharathi Raja Chakravarthi — <span class="venue">ICON 2021 (Shared Task)</span></li>
-  <li>“Findings of the Sentiment Analysis of Dravidian Languages in Code-Mixed Text” — Bharathi Raja Chakravarthi, Ruba Priyadharshini, Sajeetha Thavareesan, Dhivya Chinnappa, Durairaj Thenmozhi, Elizabeth Sherly, John P. McCrae, <span class="me">Adeep Hande</span>, Rahul Ponnusamy, Shubhanker Banerjee, et al. — <span class="venue">arXiv preprint</span></li>
 </ol>
 
 <div class="yr">2020</div>
 <ol class="pubs">
   <li>“KanCMD: Kannada CodeMixed Dataset for Sentiment Analysis and Offensive Language Detection” — <span class="me">Adeep Hande</span>, Ruba Priyadharshini, Bharathi Raja Chakravarthi — <span class="venue">PEOPLES Workshop @ COLING 2020</span></li>
 </ol>
+
+<div class="yr">Workshop &amp; Shared-Task System Descriptions, 2021–2022</div>
+<ul class="ws">
+  <li>“DE-ABUSE@TamilNLP-ACL 2022: Transliteration as Data Augmentation for Abuse Detection in Tamil”</li>
+  <li>“Findings of the Shared Task on Multi-task Learning in Dravidian Languages (DravidianLangTech @ ACL 2022)”</li>
+  <li>“Findings of the Second Shared Task on Troll Meme Classification in Tamil (DravidianLangTech @ ACL 2022)”</li>
+  <li>“Findings of the Shared Task on Emotion Analysis in Tamil (DravidianLangTech @ ACL 2022)”</li>
+  <li>“IIITT@LT-EDI-EACL2021 – Hope Speech Detection: There Is Always Hope in Transformers”</li>
+  <li>“UVCE-IIITT@DravidianLangTech-EACL2021: Tamil Troll Meme Classification”</li>
+  <li>“IIITT@DravidianLangTech-EACL2021: Transfer Learning for Offensive Language Detection in Dravidian Languages”</li>
+  <li>“IIITT at CASE 2021 Task 1: Leveraging Pretrained Language Models for Multilingual Protest Detection”</li>
+  <li>“Attentive Fine-tuning of Transformers for Translation of Low-resourced Languages (LoResMT @ MT Summit 2021)”</li>
+  <li>“Hypers at ComMA@ICON: Modelling Aggressive, Gender Bias and Communal Bias Identification (ICON 2021)”</li>
+  <li>“Findings of the Sentiment Analysis of Dravidian Languages in Code-Mixed Text (arXiv preprint)”</li>
+</ul>
 
 <h2>Patents</h2>
 <ol class="pubs">
@@ -139,7 +144,7 @@
 <h2>Academic Service</h2>
 <h3>Workshop Organizing</h3>
 <ul>
-  <li>Co-organizer, Workshop on Multimodal Machine Learning in Low-Resource Languages (MMLow), co-located with ICON 2022.</li>
+  <li>Organizer, Workshop on Multimodal Machine Learning in Low-Resource Languages (MMLow), co-located with ICON 2022. Proceedings: <a href="https://aclanthology.org/2022.mmlow-1">aclanthology.org/2022.mmlow-1</a>.</li>
 </ul>
 <h3>Program Committee Membership</h3>
 <ul>
@@ -148,6 +153,14 @@
 <h3>Peer Review</h3>
 <ul>
   <li>100+ peer reviews across academic venues, including ACL Rolling Review, ACL GEM, InterSpeech, ICASSP, SIGIR, COLING, DravidianLangTech, ACM WWW (main conference), ACM Multimedia (main conference), IEEE SLT workshops, and the KDD Datasets &amp; Benchmarks Track.</li>
+</ul>
+
+<h2>Open Source &amp; Datasets</h2>
+<ul>
+  <li>Contributed to Coqui STT (coqui-ai/STT) on Nahuatl speech-to-text, from speech work done at Indiana University (<a href="https://github.com/coqui-ai/STT/pull/2352">pull request</a>).</li>
+  <li>Published language resources across the Dravidian-language NLP ecosystem to Hugging Face Datasets, from earlier collaborative research work, including the KanHope code-mixed English–Kannada hope-speech dataset (<a href="https://github.com/huggingface/datasets/pull/2985">pull request</a>).</li>
+  <li>Dataset work is included in the community-maintained DravidianNLP/Datasets collection.</li>
+  <li>Reported and helped resolve a caching bug in Streamlit's <em>st.cache</em> hashing (issue).</li>
 </ul>
 
 <h2>Technical Skills</h2>
